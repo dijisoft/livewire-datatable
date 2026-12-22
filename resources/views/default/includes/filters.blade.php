@@ -1,7 +1,7 @@
 @if (($filtersView || count($filtersList)) && !in_array('filters', $hide))
 
     @foreach ($filtersList as $key => $filter)
-        @continue(! $filter->isDropdown())
+        @if(! $filter->isDropdown()) @continue @endif
         <li>
             <div class="dropdown">
                 <a href="#" 
@@ -28,7 +28,7 @@
     @endforeach
 
     @foreach ($filtersList as $key => $filter)
-        @continue(! $filter->isDaterange())
+        @if(! $filter->isDaterange()) @continue @endif
         <li>
             <div class="form-control-wrap">
                 <x-datatables::daterangepicker :key="$key" :daterangefilters="$daterangefilters" />
@@ -65,7 +65,7 @@
                                 @include($filtersView)
                             @elseif (count($filtersList))
                                 @foreach ($filtersList as $key => $filter)
-                                    @continue($filter->isDaterange() || $filter->isDropdown())
+                                    @if($filter->isDaterange() || $filter->isDropdown()) @continue @endif
                                     <div 
                                         wire:key="filter-{{ $key }}" 
                                         class="form-group"

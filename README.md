@@ -7,14 +7,14 @@ A customisable datatable for Laravel Livewire: search, filters, sorting, paginat
 | | |
 |---|---|
 | PHP | 8.1 or newer |
-| Livewire | 3.x or 4.x |
+| Livewire | 4.x |
 | `maatwebsite/excel` | 3.1 (exports) |
 
 | Package version | Livewire |
 |---|---|
 | 3.x | 2 |
-| 4.0, 4.1 | 3 |
-| from this release | 3 and 4 |
+| 4.x | 3 |
+| 5.x | 4 |
 
 The views are written for the DashLite / Bootstrap 5 markup (`nk-tb-*` classes). Publish them to adapt the markup to another theme.
 
@@ -165,26 +165,15 @@ Set `public string $expandedRowView = 'tables.user-details';` (or call `expandRo
 
 `$hide` removes parts of the table: `'search'`, `'filters'`, `'filter-pills'`, `'btn-filters'`, `'sorting-pills'`, `'bulk-actions'`, `'create-btn'`, `'import-actions'`, `'pagination'`, `'per-page'`.
 
-## Good to know
-
-The package registers its views and Blade components only outside the console. To use `php artisan view:cache`, or to render a table in a test, register them in the app as well:
-
-```php
-View::addNamespace('datatables', base_path('vendor/dijisoft/livewire-datatable/resources/views'));
-
-foreach (['table', 'heading', 'row', 'expandable-row', 'cell'] as $part) {
-    Blade::component(
-        "datatables::default.components.table.$part",
-        'datatables::default.table'.($part === 'table' ? '' : ".$part")
-    );
-}
-```
-
 ## Upgrading
 
-### Livewire 4
+### Livewire 4 (5.0)
 
-Supported next to Livewire 3; no change is needed in the tables. One construct differs between the two: on Livewire 4 `wire:model.blur` only syncs the browser state, so the lazy search filter uses `wire:model.live.blur`, which sends the request on blur on both versions.
+This release requires Livewire 4; stay on 4.x for Livewire 3. No change is needed in the tables. What changed in the package:
+
+- The lazy search filter uses `wire:model.live.blur`: on Livewire 4 `wire:model.blur` only syncs the browser state and sends no request.
+- The views no longer use a bare `@continue(...)`. Livewire 4 writes a morph marker that closes a block before every `@continue` and `@break`, so a bare `@continue(...)` in a loop leaves a closing marker without its opening one and the DOM morph pairs the filters with the wrong elements. They are written `@if (...) @continue @endif`, which Livewire 4 balances. **If you published the views**, make the same change in your copies of `includes/filters.blade.php` and `includes/filter-pills.blade.php`.
+- The views and Blade components are registered in the console too, so `php artisan view:cache` and tests that render a table work without registering them in the app. Remove such a workaround from your app.
 
 ### Pagination (this release)
 

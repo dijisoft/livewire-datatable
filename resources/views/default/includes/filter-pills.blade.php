@@ -4,7 +4,7 @@
         <small>@lang('Applied Filters'):</small>
 
         @foreach($this->getFiltersWithoutSearch() as $key => $value)
-            @continue (! strlen($value?? ''))
+            @if(! strlen($value?? '')) @continue @endif
             <span
                 wire:key="filter-pill-{{ $key }}"
                 class="badge badge-pill bg-info d-inline-flex align-items-center"
@@ -57,7 +57,7 @@
 
 
         @foreach($customFilters as $key => $value)
-            @continue(in_array($key, $this->hiddenCustomFilters) || empty($value))
+            @if(in_array($key, $this->hiddenCustomFilters) || empty($value)) @continue @endif
             
             @php 
                 $value = $this->getFilterValue($key, $value)

@@ -51,8 +51,7 @@ trait WithSearch
         }
 
         if ($this->searchFilterLazy) {
-            // Livewire 4: "blur" alone only syncs the client state; "live" sends the
-            // request. On Livewire 3 both forms send the request on blur.
+            // "blur" alone only syncs the browser state; "live" sends the request.
             return '.live.blur';
         }
 
